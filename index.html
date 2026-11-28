@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlusOne | द अल्टीमेट मीडिया नेटवर्क</title>
+  <meta name="description" content="PlusOne Media Network — News, TV, Education, and Music stories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('plusone_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-canvas: #FAF9F6;
+      --bg-header: rgba(250, 249, 246, 0.95);
+      --bg-surface: #FFFFFF;
+      --bg-surface-muted: #F4F1EA;
+      --bg-media: #EBE8E1;
+      --bg-danger-soft: #FEF2F2;
+      --border-hairline: #E7E5E0;
+      --border-subtle: #F0EDE6;
+      --border-input: #E2DFD7;
+      --border-strong: #D6D3CB;
+      --border-danger-soft: #FCA5A5;
+      --text-primary: #141413;
+      --text-body: #292524;
+      --text-secondary: #57534E;
+      --text-muted: #78716C;
+      --accent-red: #DC2626;
+      --accent-red-hover: #B91C1C;
+      --accent-red-soft: rgba(220, 38, 38, 0.1);
+      --btn-primary-bg: #141413;
+      --btn-primary-text: #FFFFFF;
+    }
+    .dark {
+      color-scheme: dark;
+      --bg-canvas: #111110;
+      --bg-header: rgba(17, 17, 16, 0.95);
+      --bg-surface: #1A1A18;
+      --bg-surface-muted: #22221F;
+      --bg-media: #252522;
+      --bg-danger-soft: rgba(220, 38, 38, 0.15);
+      --border-hairline: #2E2E2A;
+      --border-subtle: #262622;
+      --border-input: #363631;
+      --border-strong: #4A4A43;
+      --border-danger-soft: rgba(248, 113, 113, 0.45);
+      --text-primary: #F5F4F0;
+      --text-body: #E2E0D8;
+      --text-secondary: #B5B1A8;
+      --text-muted: #8E8A82;
+      --accent-red: #EF4444;
+      --accent-red-hover: #DC2626;
+      --accent-red-soft: rgba(239, 68, 68, 0.16);
+      --btn-primary-bg: #F5F4F0;
+      --btn-primary-text: #141413;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .font-serif { font-family: "Playfair Display", Georgia, serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border-hairline);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px;
+    }
+    .logo-btn {
+      background: none; border: none; padding: 4px 0; cursor: pointer;
+      font-family: "Playfair Display", Georgia, serif; font-size: 22px; font-weight: 800;
+      color: var(--text-primary); white-space: nowrap; flex-shrink: 0;
+    }
+    .logo-btn span { color: var(--accent-red); }
+    .search-wrap { flex: 1; max-width: 440px; position: relative; }
+    .search-input {
+      width: 100%; height: 36px; border-radius: 8px;
+      border: 1px solid var(--border-input); background: var(--bg-surface);
+      color: var(--text-primary); padding: 0 12px; font-size: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 14px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; cursor: pointer; border: 1px solid var(--border-hairline);
+      background: var(--bg-surface); color: var(--text-primary); text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: transparent;
+    }
+    .btn-red {
+      background: #DC2626; color: #FFFFFF; border-color: transparent;
+    }
+    .btn-green {
+      background: #16A34A; color: #FFFFFF; border-color: transparent;
+    }
+    .btn-danger {
+      background: var(--bg-danger-soft); color: var(--accent-red); border-color: var(--border-danger-soft);
+    }
+    .breaking-bar {
+      background: #DC2626; color: #FFFFFF; border-bottom: 1px solid #B91C1C;
+      overflow: hidden;
+    }
+    .breaking-inner { display: flex; align-items: center; height: 40px; gap: 14px; }
+    .breaking-label {
+      background: #991B1B; padding: 4px 10px; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; flex-shrink: 0;
+    }
+    .breaking-track-wrap { flex: 1; overflow: hidden; }
+    .breaking-track { display: flex; gap: 28px; width: max-content; animation: ticker 35s linear infinite; }
+    .breaking-track:hover { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .breaking-item {
+      background: none; border: none; color: #FFFFFF; cursor: pointer; font-size: 13px;
+      font-weight: 500; white-space: nowrap; padding: 0;
+    }
+    .breaking-item:hover { text-decoration: underline; }
+    .masthead {
+      background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline);
+      padding: 24px 0;
+    }
+    .masthead h1 { margin: 6px 0 8px; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.15; color: var(--text-primary); }
+    h1, h2, h3 { color: var(--text-primary); }
+    .filter-bar {
+      border-bottom: 1px solid var(--border-hairline); background: var(--bg-canvas); padding: 12px 0;
+    }
+    .filter-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; }
+    .grid {
+      display: grid; grid-template-columns: 1fr; gap: 24px; padding: 28px 0;
+    }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-featured {
+      grid-column: 1 / -1; display: grid; grid-template-columns: 1fr;
+    }
+    @media (min-width: 1024px) { .card-featured { grid-template-columns: 7fr 5fr; } }
+    .thumb-box {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--bg-media);
+      overflow: hidden; border: none; padding: 0; cursor: pointer; display: block;
+    }
+    .card-featured .thumb-box { aspect-ratio: 16 / 9; height: 100%; }
+    .thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 20px; text-align: center;
+      color: var(--text-secondary);
+    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .meta-cat { color: var(--accent-red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-title-btn {
+      background: none; border: none; padding: 0; text-align: left; cursor: pointer;
+      color: var(--text-primary); font-family: "Playfair Display", Georgia, serif;
+      font-size: 19px; font-weight: 700; line-height: 1.3; margin-top: 8px;
+    }
+    .card-featured .card-title-btn { font-size: 26px; }
+    .card-title-btn:hover { color: var(--accent-red); }
+    .card-desc { color: var(--text-secondary); font-size: 14px; margin: 10px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle);
+    }
+    .action-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    footer {
+      margin-top: 40px; border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface); padding: 28px 0;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.62);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 12px; padding: 24px;
+    }
+    .modal-panel.narrow { max-width: 380px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text-primary); }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid var(--border-input); background: var(--bg-surface);
+      color: var(--text-primary); font-size: 14px; font-family: inherit;
+    }
+    .comment-item {
+      border: 1px solid var(--border-hairline); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; display: flex; justify-content: space-between; gap: 12px;
+      background: var(--bg-surface-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <button type="button" id="logoBtn" class="logo-btn" aria-label="PlusOne Home">Plus<span>One</span></button>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search news, TV, education, music..." aria-label="Search stories" />
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button type="button" id="themeBtn" class="btn" aria-label="Toggle dark mode">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="breaking-bar" role="region" aria-label="Breaking News">
+    <div class="container breaking-inner">
+      <span class="breaking-label">Breaking</span>
+      <div class="breaking-track-wrap">
+        <div id="breakingTrack" class="breaking-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="masthead">
+    <div class="container">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-red);">Editorial Broadcast &amp; Culture</div>
+      <h1 class="font-serif">PlusOne | द अल्टीमेट मीडिया नेटवर्क</h1>
+      <p style="margin:0;color:var(--text-secondary);font-size:15px;">News, TV, Education और Music की ताज़ा रिपोर्ट्स, स्टूडियो सेशंस और विशेष विश्लेषण।</p>
+    </div>
+  </section>
+
+  <section class="filter-bar" aria-label="Category filters">
+    <div class="container filter-inner">
+      <div id="categoryTabs" class="tabs" role="tablist"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="storyCount" class="font-mono" style="font-size:12px;color:var(--text-muted);">0 stories</span>
+        <button type="button" id="sortBtn" class="btn">Filter: Latest</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="feedGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="font-serif" style="font-size:18px;font-weight:700;">Plus<span style="color:var(--accent-red);">One</span> | द अल्टीमेट मीडिया नेटवर्क</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">© 2026 PlusOne Media Network. All rights reserved.</div>
+      </div>
+      <div style="display:flex;gap:16px;">
+        <button type="button" id="privacyBtn" class="btn">Privacy Policy</button>
+        <button type="button" id="termsBtn" class="btn">Terms &amp; Conditions</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Post Detail Modal -->
+  <div id="postModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="postModalContent"></div>
+  </div>
+
+  <!-- Share Modal (Strictly WhatsApp, More Options, Close) -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel narrow">
+      <h2 class="font-serif" style="margin:0 0 8px;font-size:20px;">Share Story</h2>
+      <p id="sharePreview" style="font-size:12px;color:var(--text-secondary);margin:0 0 16px;word-break:break-word;"></p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a id="shareWhatsAppLink" class="btn btn-green" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button type="button" id="shareMoreBtn" class="btn btn-primary">More Options</button>
+        <button type="button" id="shareCloseBtn" class="btn">Close</button>
+      </div>
+      <p id="shareNotice" style="font-size:12px;color:var(--text-secondary);margin:10px 0 0;"></p>
+    </div>
+  </div>
+
+  <!-- Admin Modal (5-tap logo trigger) -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="adminModalContent"></div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="legalModalContent"></div>
+  </div>
+
+  <script>
+    (function () {
+      const CATEGORIES = ['News', 'TV', 'Education', 'Music'];
+      const STORAGE_POSTS_KEY = 'plusone_gh_posts_v1';
+      const STORAGE_ADMIN_KEY = 'plusone_gh_admin_hash_v1';
+      const STORAGE_LIKED_KEY = 'plusone_gh_liked_v1';
+      const STORAGE_COMMENT_TOKENS_KEY = 'plusone_gh_comment_tokens_v1';
+
+      let basePosts = [];
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let sortBy = 'latest';
+      let isAdminUnlocked = false;
+      let logoTaps = [];
+      let currentSharePost = null;
+
+      function isDark() {
+        return document.documentElement.classList.contains('dark');
+      }
+
+      function updateThemeBtn() {
+        const btn = document.getElementById('themeBtn');
+        btn.textContent = isDark() ? 'Light' : 'Dark';
+        btn.setAttribute('aria-pressed', String(isDark()));
+      }
+
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        const nextDark = !isDark();
+        document.documentElement.classList.toggle('dark', nextDark);
+        try { localStorage.setItem('plusone_theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+        updateThemeBtn();
+      });
+      updateThemeBtn();
+
+      function readJsonStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJsonStorage(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function sanitizeMediaUrl(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('/src/assets/') || trimmed.startsWith('./')) return trimmed;
+        try {
+          const parsed = new URL(trimmed);
+          return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.toString() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function extractYouTubeId(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return null;
+        try {
+          const u = new URL(trimmed);
+          const host = u.hostname.replace(/^www\./, '').toLowerCase();
+          let id = null;
+          if (host === 'youtu.be') id = u.pathname.split('/').filter(Boolean)[0] || null;
+          else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+            if (u.pathname === '/watch') id = u.searchParams.get('v');
+            else if (u.pathname.startsWith('/embed/') || u.pathname.startsWith('/shorts/')) {
+              id = u.pathname.split('/').filter(Boolean)[1] || null;
+            }
+          }
+          return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isPostExpired(post, nowMs) {
+        if (post.noDelete || !post.deleteTime) return false;
+        const t = Date.parse(post.deleteTime);
+        return !Number.isNaN(t) && nowMs >= t;
+      }
+
+      function isPostPublished(post, nowMs) {
+        const t = Date.parse(post.postTime);
+        return Number.isNaN(t) || nowMs >= t;
+      }
+
+      function prunePosts(posts) {
+        const now = Date.now();
+        return posts.filter((p) => !isPostExpired(p, now));
+      }
+
+      function getAllPosts() {
+        const stored = readJsonStorage(STORAGE_POSTS_KEY, null);
+        const raw = Array.isArray(stored) ? stored : basePosts;
+        const active = prunePosts(raw);
+        if (Array.isArray(stored) && active.length !== raw.length) {
+          writeJsonStorage(STORAGE_POSTS_KEY, active);
+        }
+        return active;
+      }
+
+      function saveAllPosts(posts) {
+        writeJsonStorage(STORAGE_POSTS_KEY, prunePosts(posts));
+      }
+
+      function formatDate(iso) {
+        const ms = Date.parse(iso);
+        if (Number.isNaN(ms)) return iso;
+        return new Intl.DateTimeFormat('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        }).format(new Date(ms));
+      }
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach((k) => {
+            if (k === 'className') node.className = attrs[k];
+            else if (k === 'style') node.setAttribute('style', attrs[k]);
+            else node.setAttribute(k, attrs[k]);
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function renderBreaking(posts) {
+        const track = document.getElementById('breakingTrack');
+        track.textContent = '';
+        const list = posts.slice(0, 6);
+        if (list.length === 0) {
+          track.appendChild(el('span', { style: 'font-size:13px;' }, 'PlusOne | द अल्टीमेट मीडिया नेटवर्क'));
+          return;
+        }
+        list.concat(list).forEach((post) => {
+          const btn = el('button', { type: 'button', className: 'breaking-item' }, post.title + ' /');
+          btn.addEventListener('click', () => openPostDetail(post.id));
+          track.appendChild(btn);
+        });
+      }
+
+      function renderTabs() {
+        const wrap = document.getElementById('categoryTabs');
+        wrap.textContent = '';
+        ['All'].concat(CATEGORIES).forEach((cat) => {
+          const btn = el('button', {
+            type: 'button',
+            role: 'tab',
+            className: activeCategory === cat ? 'btn btn-primary' : 'btn'
+          }, cat);
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderApp();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function createThumbNode(post) {
+        const btn = el('button', { type: 'button', className: 'thumb-box', 'aria-label': 'Read ' + post.title });
+        const safeUrl = sanitizeMediaUrl(post.photoLink);
+        if (safeUrl) {
+          const img = el('img', { src: safeUrl, alt: post.title, referrerpolicy: 'no-referrer', loading: 'lazy' });
+          img.addEventListener('error', () => {
+            img.remove();
+            const fb = el('div', { className: 'thumb-fallback' });
+            fb.appendChild(el('div', { className: 'meta-cat' }, post.category));
+            fb.appendChild(el('div', { style: 'margin-top:6px;font-weight:600;' }, post.title));
+            btn.appendChild(fb);
+          });
+          btn.appendChild(img);
+        } else {
+          const fb = el('div', { className: 'thumb-fallback' });
+          fb.appendChild(el('div', { className: 'meta-cat' }, post.category));
+          fb.appendChild(el('div', { style: 'margin-top:6px;font-weight:600;' }, post.title));
+          btn.appendChild(fb);
+        }
+        btn.addEventListener('click', () => openPostDetail(post.id));
+        return btn;
+      }
+
+      function renderApp() {
+        renderTabs();
+        const now = Date.now();
+        const all = getAllPosts();
+        const published = all.filter((p) => isPostPublished(p, now) && !isPostExpired(p, now));
+        renderBreaking(published);
+
+        const q = searchQuery.trim().toLowerCase();
+        const visible = published.filter((p) => {
+          if (activeCategory !== 'All' && p.category !== activeCategory) return false;
+          if (q && !(p.title + ' ' + p.description + ' ' + p.category).toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => {
+          if (sortBy === 'most-liked' && (b.likes || 0) !== (a.likes || 0)) {
+            return (b.likes || 0) - (a.likes || 0);
+          }
+          return Date.parse(b.postTime) - Date.parse(a.postTime);
+        });
+
+        document.getElementById('storyCount').textContent = visible.length + (visible.length === 1 ? ' story' : ' stories');
+        document.getElementById('sortBtn').textContent = 'Filter: ' + (sortBy === 'latest' ? 'Latest' : 'Most Liked');
+
+        const grid = document.getElementById('feedGrid');
+        grid.textContent = '';
+
+        if (visible.length === 0) {
+          const empty = el('div', { className: 'card', style: 'grid-column:1/-1;padding:40px;text-align:center;' });
+          empty.appendChild(el('h2', { className: 'font-serif', style: 'margin:0;' }, 'कोई पोस्ट उपलब्ध नहीं है'));
+          grid.appendChild(empty);
+          return;
+        }
+
+        const likedMap = readJsonStorage(STORAGE_LIKED_KEY, {});
+        visible.forEach((post, idx) => {
+          const card = el('article', { className: idx === 0 ? 'card card-featured' : 'card' });
+          card.appendChild(createThumbNode(post));
+
+          const body = el('div', { className: 'card-body' });
+          const top = el('div');
+
+          const meta = el('div', { className: 'meta' });
+          meta.appendChild(el('span', { className: 'meta-cat' }, post.category));
+          meta.appendChild(el('span', null, '·'));
+          meta.appendChild(el('time', { className: 'font-mono' }, formatDate(post.postTime)));
+          meta.appendChild(el('span', null, '·'));
+          meta.appendChild(el('span', { className: 'font-mono' }, (post.views || 0) + ' views'));
+          top.appendChild(meta);
+
+          const titleBtn = el('button', { type: 'button', className: 'card-title-btn' }, post.title);
+          titleBtn.addEventListener('click', () => openPostDetail(post.id));
+          top.appendChild(titleBtn);
+
+          top.appendChild(el('p', { className: 'card-desc' }, post.description));
+          body.appendChild(top);
+
+          const actions = el('div', { className: 'card-actions' });
+          const group = el('div', { className: 'action-group' });
+
+          const likeBtn = el('button', { type: 'button', className: likedMap[post.id] ? 'btn btn-danger' : 'btn' }, 'Like (' + (post.likes || 0) + ')');
+          likeBtn.addEventListener('click', () => {
+            const list = getAllPosts().map((p) => p.id === post.id ? Object.assign({}, p, { likes: (p.likes || 0) + 1 }) : p);
+            saveAllPosts(list);
+            likedMap[post.id] = true;
+            writeJsonStorage(STORAGE_LIKED_KEY, likedMap);
+            renderApp();
+          });
+
+          const cmtBtn = el('button', { type: 'button', className: 'btn' }, 'Comment (' + (post.comments ? post.comments.length : 0) + ')');
+          cmtBtn.addEventListener('click', () => openPostDetail(post.id));
+
+          const shareBtn = el('button', { type: 'button', className: 'btn' }, 'Share');
+          shareBtn.addEventListener('click', () => openShareModal(post));
+
+          group.appendChild(likeBtn);
+          group.appendChild(cmtBtn);
+          group.appendChild(shareBtn);
+          actions.appendChild(group);
+
+          const readBtn = el('button', { type: 'button', className: 'btn' }, 'Read Story →');
+          readBtn.addEventListener('click', () => openPostDetail(post.id));
+          actions.appendChild(readBtn);
+
+          body.appendChild(actions);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      function openPostDetail(postId) {
+        // Increment view count automatically when user opens full post view
+        const updatedList = getAllPosts().map((p) =>
+          p.id === postId ? Object.assign({}, p, { views: (p.views || 0) + 1 }) : p
+        );
+        saveAllPosts(updatedList);
+        renderApp();
+
+        const post = updatedList.find((p) => p.id === postId);
+        if (!post) return;
+
+        const modal = document.getElementById('postModal');
+        const box = document.getElementById('postModalContent');
+        box.textContent = '';
+
+        const header = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;' });
+        const meta = el('div', { className: 'meta' });
+        meta.appendChild(el('span', { className: 'meta-cat' }, post.category));
+        meta.appendChild(el('span', null, '·'));
+        meta.appendChild(el('time', { className: 'font-mono' }, formatDate(post.postTime)));
+        meta.appendChild(el('span', null, '·'));
+        meta.appendChild(el('span', { className: 'font-mono' }, (post.views || 0) + ' views'));
+        header.appendChild(meta);
+
+        const closeBtn = el('button', { type: 'button', className: 'btn' }, 'Close');
+        closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+        header.appendChild(closeBtn);
+        box.appendChild(header);
+
+        box.appendChild(el('h2', { className: 'font-serif', style: 'margin:0 0 14px;font-size:26px;line-height:1.25;' }, post.title));
+
+        const ytId = extractYouTubeId(post.videoLink);
+        if (ytId) {
+          const iframe = el('iframe', {
+            src: 'https://www.youtube-nocookie.com/embed/' + ytId,
+            title: post.title,
+            style: 'width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;',
+            allowfullscreen: 'true'
+          });
+          box.appendChild(iframe);
+        } else {
+          const safePhoto = sanitizeMediaUrl(post.photoLink);
+          if (safePhoto) {
+            box.appendChild(el('img', { src: safePhoto, alt: post.title, referrerpolicy: 'no-referrer', style: 'width:100%;max-height:420px;object-fit:cover;border-radius:10px;' }));
+          }
+        }
+
+        box.appendChild(el('p', { style: 'white-space:pre-line;line-height:1.7;color:var(--text-body);margin:18px 0;' }, post.description));
+
+        const actionRow = el('div', { style: 'display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--border-hairline);border-bottom:1px solid var(--border-hairline);' });
+        const shareBtn = el('button', { type: 'button', className: 'btn' }, 'Share');
+        shareBtn.addEventListener('click', () => openShareModal(post));
+        actionRow.appendChild(shareBtn);
+        box.appendChild(actionRow);
+
+        const cmtTitle = el('h3', { className: 'font-serif', style: 'margin:18px 0 10px;' }, 'Comments (' + (post.comments ? post.comments.length : 0) + ')');
+        box.appendChild(cmtTitle);
+
+        const form = el('form', { style: 'background:var(--bg-surface-muted);padding:14px;border-radius:10px;border:1px solid var(--border-hairline);' });
+        const nameField = el('div', { className: 'field' });
+        nameField.appendChild(el('label', null, 'Your Name'));
+        const nameInput = el('input', { type: 'text', required: 'true', placeholder: 'अपना नाम लिखें...' });
+        nameField.appendChild(nameInput);
+        form.appendChild(nameField);
+
+        const textField = el('div', { className: 'field' });
+        textField.appendChild(el('label', null, 'Your Comment'));
+        const textInput = el('textarea', { rows: '3', required: 'true', placeholder: 'अपनी टिप्पणी लिखें...' });
+        textField.appendChild(textInput);
+        form.appendChild(textField);
+
+        form.appendChild(el('button', { type: 'submit', className: 'btn btn-primary' }, 'Post Comment'));
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const author = nameInput.value.trim();
+          const text = textInput.value.trim();
+          if (!author || !text) return;
+          const cmtId = 'cmt-' + Math.random().toString(36).slice(2, 10);
+          const tokens = readJsonStorage(STORAGE_COMMENT_TOKENS_KEY, {});
+          tokens[cmtId] = true;
+          writeJsonStorage(STORAGE_COMMENT_TOKENS_KEY, tokens);
+
+          const updated = getAllPosts().map((p) => {
+            if (p.id !== post.id) return p;
+            const nextCmts = (p.comments || []).concat([{ id: cmtId, author, text, createdAt: new Date().toISOString() }]);
+            return Object.assign({}, p, { comments: nextCmts });
+          });
+          saveAllPosts(updated);
+          renderApp();
+          openPostDetail(post.id);
+        });
+        box.appendChild(form);
+
+        const tokens = readJsonStorage(STORAGE_COMMENT_TOKENS_KEY, {});
+        (post.comments || []).forEach((cmt) => {
+          const item = el('div', { className: 'comment-item' });
+          const left = el('div');
+          left.appendChild(el('div', { style: 'font-size:12px;font-weight:700;' }, cmt.author + ' · ' + formatDate(cmt.createdAt)));
+          left.appendChild(el('div', { style: 'font-size:14px;margin-top:4px;' }, cmt.text));
+          item.appendChild(left);
+
+          if (isAdminUnlocked || tokens[cmt.id]) {
+            const delBtn = el('button', { type: 'button', className: 'btn btn-danger', style: 'min-height:34px;padding:4px 10px;' }, 'Delete');
+            delBtn.addEventListener('click', () => {
+              const updated = getAllPosts().map((p) => {
+                if (p.id !== post.id) return p;
+                return Object.assign({}, p, { comments: (p.comments || []).filter((c) => c.id !== cmt.id) });
+              });
+              saveAllPosts(updated);
+              renderApp();
+              openPostDetail(post.id);
+            });
+            item.appendChild(delBtn);
+          }
+          box.appendChild(item);
+        });
+
+        modal.classList.add('open');
+      }
+
+      function openShareModal(post) {
+        currentSharePost = post;
+        const websiteLink = window.location.origin + window.location.pathname + '?post=' + encodeURIComponent(post.id);
+        const shareText = post.title + ' - ' + websiteLink;
+        document.getElementById('sharePreview').textContent = shareText;
+        document.getElementById('shareWhatsAppLink').setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(shareText));
+        document.getElementById('shareNotice').textContent = '';
+        document.getElementById('shareModal').classList.add('open');
+      }
+
+      document.getElementById('shareMoreBtn').addEventListener('click', async function () {
+        if (!currentSharePost) return;
+        const websiteLink = window.location.origin + window.location.pathname + '?post=' + encodeURIComponent(currentSharePost.id);
+        const shareText = currentSharePost.title + ' - ' + websiteLink;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: currentSharePost.title, text: shareText, url: websiteLink });
+            document.getElementById('shareModal').classList.remove('open');
+            return;
+          } catch (e) {}
+        }
+        if (navigator.clipboard) {
+          try {
+            await navigator.clipboard.writeText(shareText);
+            document.getElementById('shareNotice').textContent = 'Link copied.';
+            return;
+          } catch (e) {}
+        }
+        document.getElementById('shareNotice').textContent = shareText;
+      });
+
+      document.getElementById('shareCloseBtn').addEventListener('click', function () {
+        document.getElementById('shareModal').classList.remove('open');
+      });
+
+      async function sha256(str) {
+        const bytes = new TextEncoder().encode(str);
+        const buf = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function downloadJson(filename, obj) {
+        const blob = new Blob([JSON.stringify(obj, null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function openAdminModal() {
+        const modal = document.getElementById('adminModal');
+        const box = document.getElementById('adminModalContent');
+        box.textContent = '';
+
+        const header = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;' });
+        header.appendChild(el('h2', { className: 'font-serif', style: 'margin:0;' }, 'PlusOne Admin Panel'));
+        const closeBtn = el('button', { type: 'button', className: 'btn' }, 'Close');
+        closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+        header.appendChild(closeBtn);
+        box.appendChild(header);
+
+        const storedHashes = readJsonStorage(STORAGE_ADMIN_KEY, null);
+
+        if (!isAdminUnlocked) {
+          const form = el('form');
+          form.appendChild(el('p', { style: 'font-size:13px;color:var(--text-secondary);margin:0 0 14px;' },
+            storedHashes ? 'Enter Password 1 and Password 2 to unlock.' : 'First-run Setup: Set Password 1 and Password 2 to claim Admin access.'
+          ));
+          const f1 = el('div', { className: 'field' });
+          f1.appendChild(el('label', null, 'Password 1'));
+          const p1 = el('input', { type: 'password', required: 'true' });
+          f1.appendChild(p1);
+          form.appendChild(f1);
+
+          const f2 = el('div', { className: 'field' });
+          f2.appendChild(el('label', null, 'Password 2'));
+          const p2 = el('input', { type: 'password', required: 'true' });
+          f2.appendChild(p2);
+          form.appendChild(f2);
+
+          const err = el('p', { style: 'color:var(--accent-red);font-size:12px;' });
+          form.appendChild(err);
+          form.appendChild(el('button', { type: 'submit', className: 'btn btn-primary' }, storedHashes ? 'Unlock' : 'Set Passwords & Unlock'));
+
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const h1 = await sha256(p1.value.trim());
+            const h2 = await sha256(p2.value.trim());
+            if (!storedHashes) {
+              writeJsonStorage(STORAGE_ADMIN_KEY, { h1, h2 });
+              isAdminUnlocked = true;
+              openAdminModal();
+            } else if (storedHashes.h1 === h1 && storedHashes.h2 === h2) {
+              isAdminUnlocked = true;
+              openAdminModal();
+            } else {
+              err.textContent = 'Invalid Password 1 or Password 2.';
+            }
+          });
+          box.appendChild(form);
+          modal.classList.add('open');
+          return;
+        }
+
+        const exportBar = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:10px;background:var(--bg-surface-muted);margin-bottom:18px;flex-wrap:wrap;' });
+        exportBar.appendChild(el('span', { style: 'font-size:12px;color:var(--text-secondary);' }, 'GitHub Sync: Download updated posts.json to commit changes.'));
+        const dlBtn = el('button', { type: 'button', className: 'btn btn-primary' }, 'Download posts.json');
+        dlBtn.addEventListener('click', () => downloadJson('posts.json', getAllPosts()));
+        exportBar.appendChild(dlBtn);
+        box.appendChild(exportBar);
+
+        const form = el('form', { style: 'margin-bottom:24px;' });
+        const fields = [
+          ['Title', 'text', 'title', true],
+          ['Photo Link (URL)', 'url', 'photoLink', true],
+          ['Video Link (YouTube, Optional)', 'url', 'videoLink', false]
+        ];
+        const inputs = {};
+        fields.forEach(([label, type, key, req]) => {
+          const f = el('div', { className: 'field' });
+          f.appendChild(el('label', null, label));
+          const inp = el('input', { type });
+          if (req) inp.setAttribute('required', 'true');
+          inputs[key] = inp;
+          f.appendChild(inp);
+          form.appendChild(f);
+        });
+
+        const descField = el('div', { className: 'field' });
+        descField.appendChild(el('label', null, 'Description'));
+        const descInp = el('textarea', { rows: '3', required: 'true' });
+        descField.appendChild(descInp);
+        form.appendChild(descField);
+
+        const catField = el('div', { className: 'field' });
+        catField.appendChild(el('label', null, 'Category'));
+        const catSel = el('select');
+        CATEGORIES.forEach((c) => catSel.appendChild(el('option', { value: c }, c)));
+        catField.appendChild(catSel);
+        form.appendChild(catField);
+
+        const postTimeField = el('div', { className: 'field' });
+        postTimeField.appendChild(el('label', null, 'Post Time (Date + Time)'));
+        const postTimeInp = el('input', { type: 'datetime-local', required: 'true' });
+        postTimeInp.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        postTimeField.appendChild(postTimeInp);
+        form.appendChild(postTimeField);
+
+        const delTimeField = el('div', { className: 'field' });
+        delTimeField.appendChild(el('label', null, 'Delete Time (Date + Time)'));
+        const delTimeInp = el('input', { type: 'datetime-local' });
+        delTimeInp.value = new Date(Date.now() + 86400000 - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+        delTimeField.appendChild(delTimeInp);
+        form.appendChild(delTimeField);
+
+        const noDelWrap = el('label', { style: 'display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;cursor:pointer;' });
+        const noDelCheck = el('input', { type: 'checkbox' });
+        noDelCheck.addEventListener('change', () => { delTimeInp.disabled = noDelCheck.checked; });
+        noDelWrap.appendChild(noDelCheck);
+        noDelWrap.appendChild(el('span', null, 'No Delete (सिर्फ Admin Delete कर सकता है)'));
+        form.appendChild(noDelWrap);
+
+        form.appendChild(el('button', { type: 'submit', className: 'btn btn-red' }, 'Publish Post'));
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newPost = {
+            id: 'post-' + Math.random().toString(36).slice(2, 10),
+            title: inputs.title.value.trim(),
+            description: descInp.value.trim(),
+            category: catSel.value,
+            photoLink: inputs.photoLink.value.trim(),
+            videoLink: inputs.videoLink.value.trim(),
+            postTime: new Date(postTimeInp.value).toISOString(),
+            deleteTime: noDelCheck.checked ? null : new Date(delTimeInp.value).toISOString(),
+            noDelete: noDelCheck.checked,
+            views: 0,
+            likes: 0,
+            comments: [],
+            createdAt: new Date().toISOString()
+          };
+          saveAllPosts([newPost].concat(getAllPosts()));
+          renderApp();
+          openAdminModal();
+        });
+        box.appendChild(form);
+
+        box.appendChild(el('h3', { className: 'font-serif' }, 'Manage Posts (' + getAllPosts().length + ')'));
+        getAllPosts().forEach((post) => {
+          const row = el('div', { className: 'comment-item' });
+          const info = el('div');
+          info.appendChild(el('div', { style: 'font-weight:700;font-size:14px;' }, post.title));
+          info.appendChild(el('div', { style: 'font-size:12px;color:var(--text-secondary);' },
+            post.category + ' · ' + (post.views || 0) + ' views · ' + (post.noDelete ? 'No Delete' : 'Auto Delete: ' + formatDate(post.deleteTime))
+          ));
+          row.appendChild(info);
+
+          const delPostBtn = el('button', { type: 'button', className: 'btn btn-danger' }, 'Delete');
+          delPostBtn.addEventListener('click', () => {
+            saveAllPosts(getAllPosts().filter((p) => p.id !== post.id));
+            renderApp();
+            openAdminModal();
+          });
+          row.appendChild(delPostBtn);
+          box.appendChild(row);
+        });
+
+        modal.classList.add('open');
+      }
+
+      function openLegal(type) {
+        const modal = document.getElementById('legalModal');
+        const box = document.getElementById('legalModalContent');
+        box.textContent = '';
+        const header = el('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;' });
+        header.appendChild(el('h2', { className: 'font-serif', style: 'margin:0;' }, type === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'));
+        const closeBtn = el('button', { type: 'button', className: 'btn' }, 'Close');
+        closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+        header.appendChild(closeBtn);
+        box.appendChild(header);
+
+        const text = type === 'privacy'
+          ? 'PlusOne Media Network respects visitor privacy. Published stories, views, likes, and comments are stored via posts.json without requiring third-party logins.'
+          : 'By using PlusOne | द अल्टीमेट मीडिया नेटवर्क, you agree to keep comments respectful. Administrators may moderate posts and comments at any time, and scheduled posts auto-delete at their Delete Time unless marked No Delete.';
+        box.appendChild(el('p', { style: 'color:var(--text-body);line-height:1.7;' }, text));
+        modal.classList.add('open');
+      }
+
+      document.getElementById('logoBtn').addEventListener('click', function () {
+        const now = Date.now();
+        logoTaps = logoTaps.filter((t) => now - t <= 2500);
+        logoTaps.push(now);
+        if (logoTaps.length >= 5) {
+          logoTaps = [];
+          openAdminModal();
+        }
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderApp();
+      });
+
+      document.getElementById('sortBtn').addEventListener('click', function () {
+        sortBy = sortBy === 'latest' ? 'most-liked' : 'latest';
+        renderApp();
+      });
+
+      document.getElementById('privacyBtn').addEventListener('click', () => openLegal('privacy'));
+      document.getElementById('termsBtn').addEventListener('click', () => openLegal('terms'));
+
+      ['postModal', 'shareModal', 'adminModal', 'legalModal'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', function (e) {
+          if (e.target.id === id) e.target.classList.remove('open');
+        });
+      });
+
+      fetch('./posts.json', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          basePosts = Array.isArray(data) ? data : [];
+          renderApp();
+          const urlPost = new URLSearchParams(window.location.search).get('post');
+          if (urlPost) openPostDetail(urlPost);
+        })
+        .catch(() => {
+          basePosts = [];
+          renderApp();
+        });
+
+      setInterval(renderApp, 15000);
+    })();
+  </script>
+</body>
+</html>
